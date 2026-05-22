@@ -42,7 +42,7 @@ class ChatBotBloc extends Bloc<ChatBotEvent,ChatBotState> {
       print("AskLLMEvent occured");
 
       List<Message> currentMessages = state.messages;
-      emit(ChatBotPendingState(messages: state.messages));
+      //emit(ChatBotPendingState(messages: state.messages));
       currentMessages.add(Message(message: event.query, type: "user"));
 
       try {

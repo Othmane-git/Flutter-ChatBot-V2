@@ -31,7 +31,9 @@ class ChatBotPage extends StatelessWidget {
                   children: [
                     Text("${state.errorMessage}",style: TextStyle(color: Colors.red)),
                     ElevatedButton(onPressed: (){
-                      
+                      String query = queryController.text;
+
+                      context.read<ChatBotBloc>().add(AskLLMEvent(query: query));
                     }, child: Text("Retry"))
                   ],
                 );
@@ -106,7 +108,9 @@ class ChatBotPage extends StatelessWidget {
                   onPressed: () {
                     String query = queryController.text;
 
-                    
+                    context.read<ChatBotBloc>().add(AskLLMEvent(query: query));
+
+                    queryController.text = "";
                   },
 
                   icon: Icon(Icons.send),
