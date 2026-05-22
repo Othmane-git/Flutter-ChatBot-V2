@@ -94,57 +94,7 @@ class _chatbotPageState extends State<chatbotPage> {
                   onPressed: () {
                     String query = queryController.text;
 
-                    var openAIuri = Uri.https(
-                      "api.openai.com",
-                      "/v1/chat/completions",
-                    );
-                    Map<String, String> headers = {
-                      "Content-Type": "application/json",
-                      "Authorization":
-                          "Bearer Removed api key",
-                    };
-
-                    var prompt = {
-                      "model": "gpt-3.5-turbo",
-                      "messages": [
-                        {"role": "user", "content": query},
-                      ],
-                      "temperature": 0.7,
-                    };
-
-                    http
-                        .post(
-                          openAIuri,
-                          headers: headers,
-                          body: json.encode(prompt),
-                        )
-                        .then(
-                          (resp) {
-                            var responseBody = resp.body;
-
-                            var llmResponse = json.decode(responseBody);
-
-                            print(llmResponse);
-
-                            String response =
-                                llmResponse['choices'][0]['message']['content'];
-
-                            setState(() {
-                              messagesData.add({
-                                "message": query,
-                                "type": "user",
-                              });
-                              messagesData.add({
-                                "message": response,
-                                "type": "assistant",
-                              });
-                              scrollController.jumpTo(scrollController.position.maxScrollExtent + 200);
-                            });
-                          },
-                          onError: (err) {
-                            print(err);
-                          },
-                        );
+                    
                   },
 
                   icon: Icon(Icons.send),
