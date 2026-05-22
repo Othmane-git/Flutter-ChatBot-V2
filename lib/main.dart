@@ -25,7 +25,7 @@ class RootView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      routes: {"/chat": (context) => chatbotPage()},
+      routes: {"/chat": (context) => ChatBotPage()},
       home: HomePage(),
       theme: ThemeData(
         primaryColor: Colors.amber,

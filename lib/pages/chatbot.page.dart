@@ -1,17 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
+import 'package:tp5_flutter_chatbot_bloc/bloc/chat.bot.bloc.dart';
 
-class chatbotPage extends StatelessWidget {
-  chatbotPage({super.key});
-}
-
-class _chatbotPageState extends State<chatbotPage> {
+class ChatBotPage extends StatelessWidget {
   TextEditingController queryController = TextEditingController();
   ScrollController scrollController = ScrollController();
-
-  List messagesData = [];
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +22,28 @@ class _chatbotPageState extends State<chatbotPage> {
 
       body: Column(
         children: [
-          Expanded(
+          BlocBuilder<ChatBotBloc,ChatBotState>(
+            builder: (context,state) {
+              if (state is ChatBotPendingState) {
+                return CircularProgressIndicator();
+              } else if (state is ChatBotErrorState) {
+                return Column(
+                  children: [
+                    Text("${state.errorMessage}",style: TextStyle(color: Colors.red)),
+                    ElevatedButton(onPressed: (){
+                      
+                    }, child: Text("Retry"))
+                  ],
+                );
+              }else if (state is ChatBotSuccessState || state is ChatBotInitialState) {
+                return Expanded(
             child: Padding(
               padding: const EdgeInsets.all(8.0),
               child: ListView.builder(
                 controller: scrollController,
-                itemCount: messagesData.length,
+                itemCount: state.messages.length,
                 itemBuilder: (context, index) {
-                  bool isUser = messagesData[index]['type'] == "user";
+                  bool isUser = state.messages[index].type == "user";
 
                   return Column(
                     children: [
@@ -48,7 +58,7 @@ class _chatbotPageState extends State<chatbotPage> {
                                 color: isUser ? Colors.teal : Colors.grey,
                                 padding: EdgeInsets.all(10),
                                 child: Text(
-                                  messagesData[index]['message'],
+                                  state.messages[index].message,
                                   style: TextStyle(
                                     color: Theme.of(
                                       context,
@@ -67,6 +77,11 @@ class _chatbotPageState extends State<chatbotPage> {
                 },
               ),
             ),
+          );
+              } else {
+                return Container();
+              }
+            },
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
