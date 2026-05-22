@@ -36,13 +36,16 @@ class ChatBotInitialState extends ChatBotState {
 
 class ChatBotBloc extends Bloc<ChatBotEvent,ChatBotState> {
   final ChatBotRepository chatBotRepository = new ChatBotRepository();
+  late ChatBotEvent lastevent;
 
   ChatBotBloc():super(ChatBotInitialState()){
     on((AskLLMEvent event, emit) async {
       print("AskLLMEvent occured");
 
+      lastevent = event;
+
       List<Message> currentMessages = state.messages;
-      //emit(ChatBotPendingState(messages: state.messages));
+      emit(ChatBotPendingState(messages: state.messages));
       currentMessages.add(Message(message: event.query, type: "user"));
 
       try {
@@ -60,5 +63,5 @@ class ChatBotBloc extends Bloc<ChatBotEvent,ChatBotState> {
       }
       
     });
-  }
+}
 }
