@@ -30,10 +30,15 @@ class ChatBotRepository {
       if (response.statusCode==200){
         Map<String,dynamic> result = jsonDecode(response.body);
 
-        
+        Message message = Message(message: result['choices'][0]['message']['content'], type: "assistant");
+
+        return message;
+
+      } else {
+        return throw("Error ${response.statusCode}");
       }
     } catch (err) {
-      print(err);
+      return throw("Error ${err.toString()}");
     }
   }
 }

@@ -1,6 +1,7 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tp5_flutter_chatbot_bloc/bloc/chat.bot.bloc.dart';
 import 'package:tp5_flutter_chatbot_bloc/pages/chatbot.page.dart';
 import 'package:flutter/material.dart';
-
 
 void main() {
   runApp(MyApp());
@@ -11,16 +12,27 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return MultiBlocProvider(providers: [
+      BlocProvider(create: (context) => ChatBotBloc())
+    ],
+    child: RootView());
+  }
+}
+
+class RootView extends StatelessWidget {
+  const RootView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp(
-      routes: {
-        "/chat": (context) => chatbotPage()
-      },
+      routes: {"/chat": (context) => chatbotPage()},
       home: HomePage(),
       theme: ThemeData(
         primaryColor: Colors.amber,
         tabBarTheme: TabBarThemeData(indicatorColor: Colors.white),
       ),
     );
+    ;
   }
 }
 

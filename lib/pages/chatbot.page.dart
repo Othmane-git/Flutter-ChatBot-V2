@@ -3,11 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-class chatbotPage extends StatefulWidget {
+class chatbotPage extends StatelessWidget {
   chatbotPage({super.key});
-
-  @override
-  State<chatbotPage> createState() => _chatbotPageState();
 }
 
 class _chatbotPageState extends State<chatbotPage> {
