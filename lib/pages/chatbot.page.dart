@@ -101,7 +101,7 @@ class _chatbotPageState extends State<chatbotPage> {
                     Map<String, String> headers = {
                       "Content-Type": "application/json",
                       "Authorization":
-                          "Bearer Removed my api key",
+                          "Bearer Removed api key",
                     };
 
                     var prompt = {
